@@ -1,0 +1,12 @@
+---
+ovyon:
+  build: Dockerfile-rpi
+  restart: always
+  net: "host"
+  volumes:
+    - '/etc/localtime:/etc/localtime:ro'
+    - '/etc/timezone:/etc/timezone:ro'
+    - '/etc/ovyon/hadashboard/dashboards:/app/dashboards
+    - '/etc/ovyon/hadashboard/config/:/app/lib/
+    - '/etc/ovyon/hadashboard/hapush/:/app/hapush/
+

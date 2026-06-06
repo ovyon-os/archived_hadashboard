@@ -1,0 +1,21 @@
+class Dashing.Hainputselect extends Dashing.Widget
+  constructor: ->
+    super
+    @queryState()
+
+  @accessor 'value',
+    get: -> @_value ? "Unknown"
+    set: (key, value) -> @_value = value
+
+  queryState: ->
+    $.get '/OvyonOS/inputselect',
+      widgetId: @get('id'),
+      (data) =>
+        json = JSON.parse data
+        @set 'value', json.value
+
+  ready: ->
+    if @get('bgcolor')
+      $(@node).css("background-color", @get('bgcolor'))
+
+  onData: (data) ->

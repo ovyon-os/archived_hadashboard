@@ -1,0 +1,15 @@
+@import "variables";
+
+// ----------------------------------------------------------------------------
+// Widget-hadevicetracker styles
+// ----------------------------------------------------------------------------
+.widget-hadevicetracker {
+
+  .icon-present {
+  	color: $color-active;
+  }
+
+  .icon-absent {
+  	color: $color-inactive;
+  }
+}
